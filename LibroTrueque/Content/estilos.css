@@ -1,0 +1,231 @@
+/* estilos de todas las paginas */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #222222;
+    background-color: #ffffff;
+}
+
+a {
+    color: #1e5aa8;
+}
+
+/* ---------- Encabezado y menú ---------- */
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid #d0d5dd;
+}
+
+.logo {
+    margin-right: auto;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.saludo {
+    width: 100%;
+    margin: 0;
+    color: #555555;
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.pie {
+    padding: 16px;
+    text-align: center;
+    font-size: 0.9rem;
+    border-top: 1px solid #d0d5dd;
+}
+
+.caja {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+}
+
+.angosta {
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- Formularios ---------- */
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0 16px;
+}
+
+.campo {
+    margin-bottom: 12px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 8px;
+    font: inherit;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 8px 16px;
+    font: inherit;
+    color: #ffffff;
+    text-decoration: none;
+    background-color: #1e5aa8;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.secundario {
+    color: #222222;
+    background-color: #f2f4f7;
+}
+
+/* mensajes de error de los validadores */
+.error {
+    display: block;
+    font-size: 0.9rem;
+    color: #c62828;
+}
+
+.mensaje-error {
+    display: block;
+    margin-bottom: 12px;
+    color: #c62828;
+}
+
+.mensaje {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* ---------- Tablas ---------- */
+/* en el celular la tabla se mueve de lado */
+.tabla {
+    overflow-x: auto;
+    margin-bottom: 24px;
+}
+
+.tabla table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #d0d5dd;
+}
+
+.tabla th {
+    background-color: #f2f4f7;
+}
+
+.tabla td a {
+    margin-right: 10px;
+}
+
+/* ---------- Catálogo ---------- */
+.buscador {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 16px;
+    margin-bottom: 8px;
+}
+
+.buscador .boton {
+    margin-bottom: 12px;
+}
+
+.contador {
+    color: #555555;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta {
+    padding: 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+}
+
+.tarjeta h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+}
+
+.tarjeta p {
+    margin: 4px 0;
+}
+
+.tarjeta .dueno {
+    margin-bottom: 12px;
+    color: #555555;
+}
+
+/* ---------- celular ---------- */
+@media (max-width: 600px) {
+    .cabecera {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .buscador {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador .campo {
+        width: 100%;
+    }
+
+    .boton {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -1,0 +1,40 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="LibroTrueque.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <!-- para que se vea bien en el celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LibroTrueque</title>
+    <link href="Content/estilos.css" rel="stylesheet" />
+</head>
+<body>
+    <%-- pagina maestra: el menu y el pie se repiten en todas --%>
+    <form id="form1" runat="server">
+        <header class="cabecera">
+            <a class="logo" href="Catalogo.aspx">LibroTrueque</a>
+
+            <asp:PlaceHolder ID="phMenu" runat="server">
+                <nav class="menu">
+                    <a href="Catalogo.aspx">Catálogo</a>
+                    <a href="MisLibros.aspx">Mis libros</a>
+                    <a href="Necesito.aspx">Necesito</a>
+                    <a href="MisIntercambios.aspx">Intercambios</a>
+                    <asp:LinkButton ID="btnSalir" runat="server" Text="Salir" CausesValidation="false" OnClick="btnSalir_Click" />
+                </nav>
+                <p class="saludo"><asp:Label ID="lblNombre" runat="server" /></p>
+            </asp:PlaceHolder>
+        </header>
+
+        <main class="contenido">
+            <%-- aqui va el contenido de cada pagina --%>
+            <asp:ContentPlaceHolder ID="Principal" runat="server" />
+        </main>
+
+        <footer class="pie">
+            Ricardo Pimentel · Matrícula 2023-3776 · ISW-311 Tecnologías de Internet I
+        </footer>
+    </form>
+</body>
+</html>
