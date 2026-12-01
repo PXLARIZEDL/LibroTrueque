@@ -8,15 +8,6 @@ namespace LibroTrueque
 {
     public partial class Login : Page
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            // si ya entro no tiene que loguearse otra vez
-            if (Session["UsuarioId"] != null)
-            {
-                Response.Redirect("Catalogo.aspx");
-            }
-        }
-
         protected void btnEntrar_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;

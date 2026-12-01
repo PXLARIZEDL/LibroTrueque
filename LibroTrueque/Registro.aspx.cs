@@ -7,14 +7,6 @@ namespace LibroTrueque
 {
     public partial class Registro : Page
     {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (Session["UsuarioId"] != null)
-            {
-                Response.Redirect("Catalogo.aspx");
-            }
-        }
-
         protected void btnRegistrar_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;

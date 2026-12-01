@@ -178,10 +178,6 @@ select {
     margin-bottom: 12px;
 }
 
-.contador {
-    color: #555555;
-}
-
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
