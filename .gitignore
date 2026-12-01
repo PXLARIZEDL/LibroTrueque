@@ -1,0 +1,7 @@
+# Archivos que genera Visual Studio al compilar, no se suben
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
