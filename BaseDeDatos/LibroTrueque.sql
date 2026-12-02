@@ -6,6 +6,10 @@
 -- carmen@correo.com. La contraseña de los tres es Clave123
 -- =============================================================
 
+-- me paso a master, porque no se puede borrar la base si estoy parado en ella
+USE master;
+GO
+
 -- Si la base ya existe la borro para empezar limpio
 IF DB_ID('LibroTrueque') IS NOT NULL
 BEGIN
