@@ -3,6 +3,7 @@
 Página web para que los padres intercambien libros escolares. Cada padre sube los libros que ya no usa, anota los que necesita y le propone un intercambio a otro padre: «te doy este libro mío por el tuyo». Si el otro padre acepta, los dos ven el teléfono del otro para ponerse de acuerdo y los libros pasan a «intercambiado».
 
 - **Autor:** Ricardo Pimentel · Matrícula 2023-3776
+- **Repositorio:** https://github.com/PXLARIZEDL/LibroTrueque
 - **Materia:** ISW-311 Tecnologías de Internet I · Proyecto final
 - **Tecnología:** ASP.NET Web Forms con C# (.NET Framework 4.8), SQL Server con ADO.NET, HTML y CSS
 
