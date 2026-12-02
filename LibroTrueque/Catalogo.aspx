@@ -4,6 +4,7 @@
     <h1>Catálogo</h1>
     <p>Libros que otros padres tienen disponibles para intercambiar.</p>
 
+    <%-- buscador: caja de titulo, lista de grado y boton azul en una fila --%>
     <div class="buscador">
         <div class="campo">
             <asp:Label runat="server" AssociatedControlID="txtBuscar" Text="Título" />
@@ -16,6 +17,7 @@
         <asp:Button ID="btnBuscar" runat="server" Text="Buscar" CssClass="boton" OnClick="btnBuscar_Click" />
     </div>
 
+    <%-- las tarjetas en cuadricula, se ponen en columnas segun el ancho --%>
     <div class="tarjetas">
         <%-- el repeater repite la tarjeta por cada libro --%>
         <asp:Repeater ID="rpLibros" runat="server">
@@ -25,6 +27,7 @@
                     <p><%# Eval("Materia") %> · <%# Eval("Grado") %></p>
                     <p>Editorial <%# Eval("Editorial") %> · Estado: <%# Eval("EstadoFisico") %></p>
                     <p class="dueno">Lo tiene: <%# Eval("Dueno") %></p>
+                    <%-- boton azul que abre Proponer con el id del libro --%>
                     <a class="boton" href='Proponer.aspx?id=<%# Eval("Id") %>'>Proponer intercambio</a>
                 </article>
             </ItemTemplate>

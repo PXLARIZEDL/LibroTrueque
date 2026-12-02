@@ -2,13 +2,16 @@
 
 <asp:Content ID="Contenido" ContentPlaceHolderID="Principal" runat="server">
     <h1>Mis libros disponibles</h1>
+    <%-- aviso en verde, ej. "Libro agregado" --%>
     <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
 
+    <%-- cuadro con borde gris arriba con el formulario --%>
     <section class="caja">
         <h2><asp:Label ID="lblTituloFormulario" runat="server" Text="Agregar un libro" /></h2>
         <%-- aqui guardo el id del libro que estoy editando, vacio = nuevo --%>
         <asp:HiddenField ID="hfLibroId" runat="server" />
 
+        <%-- los campos en columnas --%>
         <div class="formulario">
             <div class="campo">
                 <asp:Label runat="server" AssociatedControlID="txtTitulo" Text="Título" />
@@ -23,6 +26,7 @@
                     ErrorMessage="Escribe la materia." CssClass="error" Display="Dynamic" />
             </div>
             <div class="campo">
+                <%-- lista para seleccionar el grado, se llena desde Listas.cs --%>
                 <asp:Label runat="server" AssociatedControlID="ddlGrado" Text="Grado" />
                 <asp:DropDownList ID="ddlGrado" runat="server" />
 
@@ -36,6 +40,7 @@
                     ErrorMessage="Escribe la editorial." CssClass="error" Display="Dynamic" />
             </div>
             <div class="campo">
+                <%-- lista para seleccionar el estado: nuevo, bueno o usado --%>
                 <asp:Label runat="server" AssociatedControlID="ddlEstado" Text="Estado del libro" />
                 <asp:DropDownList ID="ddlEstado" runat="server">
                     <asp:ListItem Text="Elige el estado" Value="" />
@@ -48,6 +53,7 @@
             </div>
         </div>
 
+        <%-- boton azul para agregar o guardar, el gris de cancelar solo sale al editar --%>
         <asp:Button ID="btnGuardar" runat="server" Text="Agregar libro" CssClass="boton" OnClick="btnGuardar_Click" />
         <asp:Button ID="btnCancelar" runat="server" Text="Cancelar" CssClass="boton secundario"
             CausesValidation="false" Visible="false" OnClick="btnCancelar_Click" />
@@ -55,6 +61,7 @@
 
     <section>
         <h2>Mis libros</h2>
+        <%-- tabla con la fila de arriba gris, en el celular se mueve de lado --%>
         <div class="tabla">
             <asp:GridView ID="gvLibros" runat="server" AutoGenerateColumns="false" GridLines="None"
                 EmptyDataText="Todavía no has agregado libros." OnRowCommand="gvLibros_RowCommand">

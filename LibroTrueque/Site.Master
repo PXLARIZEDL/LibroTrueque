@@ -12,6 +12,7 @@
 <body>
     <%-- pagina maestra: el menu y el pie se repiten en todas --%>
     <form id="form1" runat="server">
+        <%-- barra de arriba con el logo, el menu y una linea gris abajo --%>
         <header class="cabecera">
             <a class="logo" href="Catalogo.aspx">LibroTrueque</a>
 
@@ -32,6 +33,7 @@
             <asp:ContentPlaceHolder ID="Principal" runat="server" />
         </main>
 
+        <%-- pie centrado con mi nombre --%>
         <footer class="pie">
             Ricardo Pimentel · Matrícula 2023-3776 · ISW-311 Tecnologías de Internet I
         </footer>

@@ -4,6 +4,7 @@
     <h1>Libros que necesito</h1>
     <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
 
+    <%-- cuadro con borde gris con el formulario --%>
     <section class="caja">
         <h2>Agregar un libro que busco</h2>
         <div class="formulario">
@@ -20,6 +21,7 @@
                     ErrorMessage="Escribe la materia." CssClass="error" Display="Dynamic" />
             </div>
             <div class="campo">
+                <%-- lista para seleccionar el grado --%>
                 <asp:Label runat="server" AssociatedControlID="ddlGrado" Text="Grado" />
                 <asp:DropDownList ID="ddlGrado" runat="server" />
                 <asp:RequiredFieldValidator runat="server" ControlToValidate="ddlGrado" InitialValue=""
@@ -31,6 +33,7 @@
 
     <section>
         <h2>Mi lista</h2>
+        <%-- tabla con mi lista, cada fila tiene su enlace azul Eliminar --%>
         <div class="tabla">
             <asp:GridView ID="gvNecesito" runat="server" AutoGenerateColumns="false" GridLines="None"
                 EmptyDataText="Todavía no has anotado libros que necesitas." OnRowCommand="gvNecesito_RowCommand">

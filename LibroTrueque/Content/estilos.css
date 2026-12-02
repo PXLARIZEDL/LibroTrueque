@@ -1,9 +1,11 @@
 /* estilos de todas las paginas */
 
+/* el ancho de cada cosa ya incluye su borde y su relleno */
 * {
     box-sizing: border-box;
 }
 
+/* toda la pagina: letra Arial, texto casi negro y fondo blanco */
 body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
@@ -12,11 +14,13 @@ body {
     background-color: #ffffff;
 }
 
+/* los enlaces salen en azul */
 a {
     color: #1e5aa8;
 }
 
 /* ---------- Encabezado y menú ---------- */
+/* la barra de arriba: logo a la izquierda, menu a la derecha y una linea gris abajo */
 .cabecera {
     display: flex;
     flex-wrap: wrap;
@@ -26,6 +30,7 @@ a {
     border-bottom: 1px solid #d0d5dd;
 }
 
+/* el nombre LibroTrueque, grande y en negrita, empuja el menu a la derecha */
 .logo {
     margin-right: auto;
     font-size: 1.4rem;
@@ -33,12 +38,14 @@ a {
     text-decoration: none;
 }
 
+/* los enlaces del menu uno al lado del otro */
 .menu {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
 
+/* el "Hola, nombre" en gris, en su propia linea */
 .saludo {
     width: 100%;
     margin: 0;
@@ -46,12 +53,14 @@ a {
 }
 
 /* ---------- Contenido ---------- */
+/* el centro de la pagina, maximo 1000px de ancho y centrado */
 .contenido {
     max-width: 1000px;
     margin: 0 auto;
     padding: 16px;
 }
 
+/* el pie con el nombre y la matricula, centrado y con letra mas pequena */
 .pie {
     padding: 16px;
     text-align: center;
@@ -59,6 +68,7 @@ a {
     border-top: 1px solid #d0d5dd;
 }
 
+/* el cuadro con borde gris y esquinas redondeadas (ej. el de agregar libro) */
 .caja {
     margin-bottom: 24px;
     padding: 16px;
@@ -66,6 +76,7 @@ a {
     border-radius: 6px;
 }
 
+/* un cuadro mas estrecho y centrado, para el login y el registro */
 .angosta {
     max-width: 460px;
     margin-left: auto;
@@ -73,21 +84,25 @@ a {
 }
 
 /* ---------- Formularios ---------- */
+/* los campos en columnas, se acomodan solos segun el ancho de la pantalla */
 .formulario {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 0 16px;
 }
 
+/* cada campo con su espacio debajo */
 .campo {
     margin-bottom: 12px;
 }
 
+/* el texto de cada campo (Titulo, Materia...) arriba de la caja y en negrita */
 .campo label {
     display: block;
     font-weight: bold;
 }
 
+/* las cajas para escribir y las listas para seleccionar: ancho completo, borde gris y redondeadas */
 input[type="text"],
 input[type="email"],
 input[type="tel"],
@@ -100,6 +115,7 @@ select {
     border-radius: 6px;
 }
 
+/* el boton azul con letras blancas */
 .boton {
     display: inline-block;
     padding: 8px 16px;
@@ -112,24 +128,27 @@ select {
     cursor: pointer;
 }
 
+/* el boton gris, como el de cancelar */
 .secundario {
     color: #222222;
     background-color: #f2f4f7;
 }
 
-/* mensajes de error de los validadores */
+/* mensajes de error de los validadores, letras rojas pequenas */
 .error {
     display: block;
     font-size: 0.9rem;
     color: #c62828;
 }
 
+/* error grande en rojo, ej. "el correo o la contraseña no son correctos" */
 .mensaje-error {
     display: block;
     margin-bottom: 12px;
     color: #c62828;
 }
 
+/* aviso en verde y negrita cuando algo sale bien, ej. "Libro agregado" */
 .mensaje {
     display: block;
     margin-bottom: 12px;
@@ -144,12 +163,14 @@ select {
     margin-bottom: 24px;
 }
 
+/* la tabla ocupa todo el ancho y sin espacio entre celdas */
 .tabla table {
     width: 100%;
     min-width: 600px;
     border-collapse: collapse;
 }
 
+/* cada celda con relleno y una linea gris debajo */
 .tabla th,
 .tabla td {
     padding: 8px;
@@ -157,15 +178,18 @@ select {
     border-bottom: 1px solid #d0d5dd;
 }
 
+/* la fila de arriba (Titulo, Materia...) con fondo gris claro */
 .tabla th {
     background-color: #f2f4f7;
 }
 
+/* separa los enlaces Editar y Eliminar */
 .tabla td a {
     margin-right: 10px;
 }
 
 /* ---------- Catálogo ---------- */
+/* el buscador: caja de titulo, lista de grado y boton en una fila */
 .buscador {
     display: flex;
     flex-wrap: wrap;
@@ -174,37 +198,44 @@ select {
     margin-bottom: 8px;
 }
 
+/* el boton Buscar alineado con las cajas */
 .buscador .boton {
     margin-bottom: 12px;
 }
 
+/* las tarjetas de libros en cuadricula, minimo 240px cada una */
 .tarjetas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
 }
 
+/* cada tarjeta: cuadro con borde gris y esquinas redondeadas */
 .tarjeta {
     padding: 16px;
     border: 1px solid #d0d5dd;
     border-radius: 6px;
 }
 
+/* el titulo del libro en la tarjeta */
 .tarjeta h2 {
     margin-top: 0;
     font-size: 1.15rem;
 }
 
+/* los datos del libro con poco espacio entre lineas */
 .tarjeta p {
     margin: 4px 0;
 }
 
+/* "Lo tiene: nombre" en gris */
 .tarjeta .dueno {
     margin-bottom: 12px;
     color: #555555;
 }
 
 /* ---------- celular ---------- */
+/* si la pantalla mide 600px o menos todo va en una sola columna */
 @media (max-width: 600px) {
     .cabecera {
         flex-direction: column;
@@ -220,6 +251,7 @@ select {
         width: 100%;
     }
 
+    /* los botones ocupan todo el ancho */
     .boton {
         width: 100%;
         text-align: center;

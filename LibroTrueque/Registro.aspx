@@ -6,7 +6,7 @@
 
         <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-error" />
 
-        <%-- cada campo tiene su validador --%>
+        <%-- cada campo tiene su validador, el error sale en letras rojas debajo de la caja --%>
         <div class="campo">
             <asp:Label runat="server" AssociatedControlID="txtNombre" Text="Nombre completo" />
             <asp:TextBox ID="txtNombre" runat="server" MaxLength="100" />
@@ -50,10 +50,12 @@
             <asp:TextBox ID="txtConfirmar" runat="server" TextMode="Password" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="txtConfirmar"
                 ErrorMessage="Repite la contraseña." CssClass="error" Display="Dynamic" />
+            <%-- compara las dos contraseñas --%>
             <asp:CompareValidator runat="server" ControlToValidate="txtConfirmar" ControlToCompare="txtClave"
                 ErrorMessage="Las dos contraseñas no son iguales." CssClass="error" Display="Dynamic" />
         </div>
 
+        <%-- boton azul, si todo esta bien corre btnRegistrar_Click --%>
         <asp:Button ID="btnRegistrar" runat="server" Text="Crear cuenta" CssClass="boton" OnClick="btnRegistrar_Click" />
 
         <p>¿Ya tienes cuenta? <a href="Login.aspx">Inicia sesión</a></p>

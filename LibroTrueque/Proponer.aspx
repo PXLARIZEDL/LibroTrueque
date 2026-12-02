@@ -4,6 +4,7 @@
     <h1>Proponer intercambio</h1>
     <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje-error" />
 
+    <%-- cuadro con el libro que quiero y la lista de mis libros --%>
     <asp:Panel ID="pnlPropuesta" runat="server" CssClass="caja angosta">
         <p>Quieres este libro:</p>
         <article class="tarjeta">
@@ -13,6 +14,7 @@
         </article>
 
         <div class="campo">
+            <%-- lista para seleccionar cual libro mio ofrezco --%>
             <asp:Label runat="server" AssociatedControlID="ddlMiLibro" Text="¿Cuál de tus libros ofreces a cambio?" />
             <asp:DropDownList ID="ddlMiLibro" runat="server" />
             <asp:RequiredFieldValidator runat="server" ControlToValidate="ddlMiLibro" InitialValue=""

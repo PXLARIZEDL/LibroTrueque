@@ -2,6 +2,7 @@
 
 <asp:Content ID="Contenido" ContentPlaceHolderID="Principal" runat="server">
     <h1>Mis intercambios</h1>
+    <%-- aviso en verde cuando acepto o rechazo --%>
     <asp:Label ID="lblMensaje" runat="server" CssClass="mensaje" />
 
     <section>
@@ -17,6 +18,7 @@
                     <asp:BoundField DataField="Estado" HeaderText="Estado" />
                     <%-- el telefono llega vacio hasta que se acepta --%>
                     <asp:BoundField DataField="TelefonoOtro" HeaderText="Teléfono" NullDisplayText="Se ve al aceptar" />
+                    <%-- enlaces azules Aceptar y Rechazar, solo salen si esta pendiente --%>
                     <asp:TemplateField HeaderText="Acciones">
                         <ItemTemplate>
                             <asp:LinkButton runat="server" Text="Aceptar" CommandName="Aceptar"
