@@ -102,18 +102,19 @@ namespace LibroTrueque
             }
             else if (e.CommandName == "Eliminar")
             {
+                // reviso que el libro sea mio y no este intercambiado
+                SqlCommand revisar = new SqlCommand("SELECT COUNT(*) FROM Libros WHERE Id = @id AND UsuarioId = @usuario AND Disponible = 1");
+                revisar.Parameters.AddWithValue("@id", libroId);
+                revisar.Parameters.AddWithValue("@usuario", usuarioId);
+                if ((int)Db.Valor(revisar) == 0) return;
+
                 // primero borro las propuestas donde sale el libro y despues el libro
-                SqlCommand borrarPropuestas = new SqlCommand(
-                    "DELETE FROM Intercambios WHERE (LibroSolicitadoId = @id OR LibroOfrecidoId = @id) AND Estado <> 'Aceptado' " +
-                    "AND @id IN (SELECT Id FROM Libros WHERE UsuarioId = @usuario AND Disponible = 1)");
+                SqlCommand borrarPropuestas = new SqlCommand("DELETE FROM Intercambios WHERE LibroSolicitadoId = @id OR LibroOfrecidoId = @id");
                 borrarPropuestas.Parameters.AddWithValue("@id", libroId);
-                borrarPropuestas.Parameters.AddWithValue("@usuario", usuarioId);
                 Db.Ejecutar(borrarPropuestas);
 
-                // un libro ya intercambiado no se borra
-                SqlCommand borrarLibro = new SqlCommand("DELETE FROM Libros WHERE Id = @id AND UsuarioId = @usuario AND Disponible = 1");
+                SqlCommand borrarLibro = new SqlCommand("DELETE FROM Libros WHERE Id = @id");
                 borrarLibro.Parameters.AddWithValue("@id", libroId);
-                borrarLibro.Parameters.AddWithValue("@usuario", usuarioId);
                 Db.Ejecutar(borrarLibro);
 
                 lblMensaje.Text = "Libro eliminado.";
